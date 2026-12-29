@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AiO • Header comparison</title>
+<style>
+:root{font:16px/1.58 system-ui,sans-serif;color:#163a47;background:#eff4f5;--line:#c4d5d8;--navy:#0c3544;--dim:#43646c;--blue:#005c70}
+*{box-sizing:border-box}body{margin:0}header{background:var(--navy);color:white;border-top:5px solid #75d4c0}
+main,header>div,footer{width:min(880px,92%);margin:auto}
+header>div{padding:27px 0 26px}small,.label{font-weight:700;letter-spacing:.11em;font-size:.76rem;text-transform:uppercase}header small{color:#a7ebdf}h1,h2,p{margin:0}h1{font-size:clamp(1.7rem,5vw,2.35rem);line-height:1.21;letter-spacing:-.03em;margin:7px 0}header p{color:#daedf0}h2{font-size:1.25rem;margin:.15em 0}
+aside{background:#fff5d9;color:#5a3700;padding:13px 17px;margin:20px 0;border-inline-start:5px solid #b06b07;border-radius:5px}
+section{background:white;border:1px solid var(--line);border-radius:11px;margin:17px 0;padding:clamp(16px,3.2vw,26px)}
+.names{display:flex;gap:.45em;flex-wrap:wrap;margin:15px 0}
+code,td:first-child{font: .93em/1.52 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.names code{background:#ecf3f6;padding:6px 10px;border-radius:4px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+button{font:inherit;font-weight:680;cursor:pointer;background:var(--blue);color:white;border:1px solid var(--blue);padding:9px 16px;border-radius:6px}
+button:focus-visible,summary:focus-visible{outline:3px solid #cc8000;outline-offset:4px}
+button+button{background:white;color:var(--blue)}button:disabled{opacity:.6;cursor:wait}
+.sub,footer{color:var(--dim);font-size:.91rem}.label{color:var(--blue)}
+#result[data-state=warn]{border-left:5px solid #b06b07}#result[data-state=info]{border-left:5px solid var(--blue)}
+table{margin:16px 0 9px;width:100%;border-collapse:collapse;font-size:.94rem}
+td,th{padding:9px 7px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600;background:#f3f7f8}td:first-child{max-width:19em}
+td span{display:block;font: .86rem system-ui,sans-serif;color:var(--dim);margin-top:4px}
+#differences:empty{display:none}details{margin-top:14px}summary{cursor:pointer;color:var(--blue);font-weight:600}details p{margin:9px 0}
+footer{padding:0 0 28px;overflow-wrap:anywhere}
+@media(max-width:510px){td,th{font-size:.84rem;padding:7px 3px}td span{font-size:.79rem}table{table-layout:fixed}th:first-child{width:52%}main,header>div,footer{width:93%}.names code{font-size:.88rem}}
+</style></head>
+<body>
+<header><div><small>da Vinci 1.0 AiO &nbsp; / &nbsp; Offline comparison</small>
+<h1>Check the saved headers</h1>
+<p>Compare three files from the same Repetier sketch against one reference revision.</p></div></header>
+<main>
+<aside><strong>Keep the printer off, unplugged and disconnected from USB.</strong> This page reads existing files only. A match cannot establish safe movement. Do not edit, flash or run the printer based on this comparison.</aside>
+<section><div class="label">01 &nbsp; / &nbsp; Local files</div><h2>Choose all three together</h2>
+<p>Use the folder from the last build if you still have it. Select the three original files in one dialog. Hold Ctrl on Windows or Command on Mac.</p>
+<div class="names"><code>Configuration.h</code><code>pins.h</code><code>userpins.h</code></div>
+<div class="buttons"><input hidden id="pick" type="file" accept=".h" multiple><button id="choose">Choose headers</button><button id="clear">Clear</button></div>
+<p class="sub">No upload, clipboard access or storage. Files stay on this computer. The page makes no network requests.</p>
+</section>
+<section id="result" role="status" aria-live="polite" aria-atomic="true"><div class="label">02 &nbsp; / &nbsp; Comparison</div>
+<h2 id="title">Waiting for files</h2><p id="note">Select one set. Each new selection replaces the last result.</p>
+<div id="differences"></div><p class="sub" id="limit"></p></section>
+<section><h2>What this can tell you</h2>
+<p>The reference is Repetier 0.92.10M for the AiO profile 4 / 1 and board 999. The check compares 50 selected literal values and checks the surrounding text of all three headers.</p>
+<details><summary>How the comparison works</summary>
+<p>The fixed profile uses a single known layout. Only selected numbers and Boolean values can vary. The rest of the header text, including comments and conditional branches, must match a reference fingerprint. UTF-8 BOM, line endings and final empty lines are normalized. A harmless whitespace change can therefore require manual review.</p>
+<p>The AiO block forces MODEL to 1 for DAVINCI 4. The comparison reads the typed value as well. The Z minimum input in the MODEL 1 branch is separate from the probe. Line numbers use the reference layout.</p>
+<p>This is a text comparison. It cannot identify an uploaded binary, EEPROM values, active build flags, Arduino board variant, wiring or mechanical condition. If the copy is uncertain, tell the technician. Keep source files, names, serial numbers and paths private.</p>
+</details></section>
+</main>
+<footer>Created by OpenAI Codex (AI) with the account owner’s permission. Independent, unofficial tool.<br>Reference &nbsp; <code>luc-github/Repetier-Firmware-4-Davinci</code><br><code>2c75ec254afe6de82b9b8e8a7273efb91e59038e</code></footer>
+<script>
+'use strict';
+const refs={"Configuration.h":{"masked":"3c954dc95ed3f809856bfe6992aef9dda8322cd9186f887e5e94b1106e2035bc","fields":{"DAVINCI":[24,"4"],"MODEL":[25,"1"],"MOTHERBOARD":[183,"999"],"FEATURE_Z_PROBE":[1642,"true"],"Z_PROBE_ON_HIGH":[1649,"0"],"Z_PROBE_PULLUP":[1648,"1"],"EEPROM_MODE":[1551,"1"],"ALWAYS_CHECK_ENDSTOPS":[1064,"0"],"ENDSTOP_PULLUP_X_MIN":[954,"false"],"ENDSTOP_PULLUP_Y_MIN":[955,"false"],"ENDSTOP_PULLUP_Z_MIN":[956,"false"],"ENDSTOP_X_MIN_INVERTING":[962,"false"],"ENDSTOP_Y_MIN_INVERTING":[963,"false"],"ENDSTOP_Z_MIN_INVERTING":[964,"false"],"ENDSTOP_PULLUP_X_MAX":[957,"true"],"ENDSTOP_PULLUP_Y_MAX":[958,"true"],"ENDSTOP_PULLUP_Z_MAX":[959,"true"],"ENDSTOP_X_MAX_INVERTING":[965,"true"],"ENDSTOP_Y_MAX_INVERTING":[966,"true"],"ENDSTOP_Z_MAX_INVERTING":[967,"true"],"MIN_HARDWARE_ENDSTOP_X":[971,"true"],"MIN_HARDWARE_ENDSTOP_Y":[972,"true"],"MIN_HARDWARE_ENDSTOP_Z":[973,"true"],"MAX_HARDWARE_ENDSTOP_X":[974,"false"],"MAX_HARDWARE_ENDSTOP_Y":[975,"false"],"MAX_HARDWARE_ENDSTOP_Z":[976,"false"],"X_ENABLE_ON":[986,"0"],"Y_ENABLE_ON":[987,"0"],"Z_ENABLE_ON":[988,"0"],"INVERT_X_DIR":[1002,"true"],"INVERT_Y_DIR":[1003,"false"],"INVERT_Z_DIR":[1004,"true"],"X_HOME_DIR":[1008,"-1"],"Y_HOME_DIR":[1009,"-1"],"Z_HOME_DIR":[1010,"-1"]}},"pins.h":{"masked":"fbd434b75c56c5fb10131ba0b619b339196bcfc9a6fe60b7c18407b8e5b22b95","fields":{}},"userpins.h":{"masked":"9e4dca3b6d0c17e061ce88cdb675b68867f467a8aa1995fea47ee5e49840ad4d","fields":{"ORIG_X_MIN_PIN":[6,"11"],"ORIG_Y_MIN_PIN":[12,"68"],"ORIG_Z_MIN_PIN":[21,"92"],"ORIG_X_MAX_PIN":[7,"-1"],"ORIG_Y_MAX_PIN":[13,"-1"],"ORIG_Z_MAX_PIN":[23,"-1"],"ORIG_X_DIR_PIN":[5,"14"],"ORIG_Y_DIR_PIN":[11,"12"],"ORIG_Z_DIR_PIN":[17,"118"],"ORIG_X_STEP_PIN":[4,"15"],"ORIG_Y_STEP_PIN":[10,"30"],"ORIG_Z_STEP_PIN":[16,"119"],"ORIG_X_ENABLE_PIN":[8,"29"],"ORIG_Y_ENABLE_PIN":[14,"69"],"ORIG_Z_ENABLE_PIN":[24,"120"]}}};
+const $=id=>document.getElementById(id),names=Object.keys(refs),picker=$('pick');
+let batch=0;
+function show(title,note,level='',limit=''){
+  $('title').textContent=title;$('note').textContent=note;$('limit').textContent=limit;
+  $('result').dataset.state=level;$('differences').replaceChildren();
+}
+function onlyTable(items) {
+  const table=document.createElement('table'),head=table.createTHead().insertRow();
+  for(const k of ['Setting','Saved','Reference']){
+    const th=document.createElement('th');th.scope='col';th.textContent=k;head.append(th);
+  }
+  const body=table.createTBody();
+  for(const {key,name,line,actual,expected} of items){
+    const tr=body.insertRow(),td=tr.insertCell(),src=document.createElement('span');
+    td.textContent=key;src.textContent=name+' · '+line;td.append(src);
+    tr.insertCell().textContent=actual;tr.insertCell().textContent=expected;
+  }
+  $('differences').append(table);
+}
+async function compare(name,file) {
+  const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+  const rows=text.replace(/\r\n?/g,'\n').replace(/\n+$/,'').split('\n');
+  const result=[];
+  for(const [key,[line,expected]] of Object.entries(refs[name].fields)){
+    const value=rows[line-1]||'';
+    const rx=new RegExp('^([ \\t]*#[ \\t]*define[ \\t]+'+key+'[ \\t]+)(true|false|[+-]?(?:0|[1-9][0-9]{0,3}))(?=[ \\t/]|$)');
+    const hit=rx.exec(value);
+    if(!hit)return null;
+    rows[line-1]=hit[1]+'~'+value.slice(hit[0].length);
+    result.push({name,key,line,actual:hit[2],expected});
+  }
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(rows.join('\n')));
+  const hex=Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,'0')).join('');
+  return hex===refs[name].masked?result:null;
+}
+function done(entries){
+  const lookup=k=>entries.find(v=>v.key===k).actual;
+  const model=lookup('MODEL');
+  const forced=model==='0'&&lookup('DAVINCI')==='4';
+  const limit='Source only. The actual uploaded build and physical signals are still unknown. Keep the printer unplugged.';
+  const selectors=['DAVINCI','MODEL','MOTHERBOARD'];
+  const mismatch=entries.filter(v=>v.actual!==v.expected);
+  if(lookup('DAVINCI')!=='4'||!['0','1'].includes(model)||lookup('MOTHERBOARD')!=='999'){
+    show('Profile needs review','The saved selectors differ from the supported AiO layout. No axis values have been interpreted.','warn',limit);
+    onlyTable(entries.filter(v=>selectors.includes(v.key)));return;
+  }
+  if(!mismatch.length){
+    show('Selected source values match','All three headers match the reference layout. All '+entries.length+' selected literals agree.','info',limit);
+  }else{
+    const explain=forced?'The typed MODEL is 0. The recognized DAVINCI 4 block later forces MODEL to 1. ':'';
+    show('Saved values differ',explain+'These are differences for review, not instructions to edit your files.','warn',limit);
+    onlyTable(mismatch);
+  }
+}
+async function inspect(files){
+  const ticket=++batch;
+  show('Checking locally…','Reading the selected headers.');
+  const map=new Map(files.map(f=>[f.name.toLowerCase(),f]));
+  if(files.length!==3||map.size!==3||names.some(n=>!map.has(n.toLowerCase()))){
+    show('Select one of each file','Choose all three listed headers from the same sketch in a single selection.','warn');return;
+  }
+  if(files.some(f=>!f.size||f.size>512*1024)){
+    show('Cannot compare this set','Each header must be nonempty and at most 512 KiB.','warn');return;
+  }
+  try{
+    if(!globalThis.crypto?.subtle)throw new Error();
+    const sets=await Promise.all(names.map(n=>compare(n,map.get(n.toLowerCase()))));
+    if(ticket!==batch)return;
+    if(sets.includes(null)){
+      const bad=names.filter((_,i)=>!sets[i]).join(', ');
+      show('Manual comparison needed',bad+' differs outside the supported literals or uses another layout. No settings have been inferred.','warn','Compare the source with a technician. Do not change the files to make this test pass.');return;
+    }
+    done(sets.flat());
+  }catch{
+    if(ticket===batch)show('Unable to read this set','Use the original UTF-8 headers and a modern browser with local file and Web Crypto support. No settings inferred.','warn');
+  }
+}
+$('choose').onclick=()=>picker.click();
+picker.onchange=()=>{const files=Array.from(picker.files);picker.value='';if(files.length)inspect(files);};
+$('clear').onclick=()=>{batch++;picker.value='';show('Waiting for files','Select one set. Each new selection replaces the last result.');};
+</script>
+</body></html>

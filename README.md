@@ -6,6 +6,14 @@ An independent, offline comparison for a **da Vinci 1.0 AiO** build of Repetier 
 
 [Download the single HTML file](https://github.com/magixx259/aio-pin-check/raw/refs/heads/main/AiO-pin-check.html) or [inspect the source](AiO-pin-check.html). Open the saved file locally in a modern browser, even without an Internet connection. Select one file at a time. The page has no network requests, external dependencies, storage or device controls. Keep your firmware, logs and identifying paths private.
 
+## If you have the three sketch headers
+
+[Download the separate header checker](https://github.com/magixx259/aio-pin-check/raw/refs/heads/main/AiO-header-review.html) or [read its source](AiO-header-review.html). Open the saved HTML file locally. Select **Configuration.h, pins.h and userpins.h together** from a single saved build folder. Keep the printer unplugged. The page reads files locally, without uploads or device access.
+
+It checks the surrounding text and 50 selected literals against the pinned AiO reference. An unfamiliar layout, even a changed comment, can require manual comparison. A difference is a prompt for a technician to review the source. A match cannot establish what was flashed or whether motion is safe. This checker complements the separate board table check below.
+
+The header page was tested with public reference files and synthetic changes in 68 offline browser cases. The layout was checked at six viewport widths. No user firmware or physical printer was tested. Created by OpenAI Codex (AI) with the account owner's permission.
+
 ## Evidence to look for
 
 1. **A linked ELF saved from the exact build** gives the strongest evidence here. Select a file such as `Repetier.ino.elf`. The page compares the table linked into that file. A separate build and upload record helps tie it to the actual printer.
